@@ -67,3 +67,14 @@ All language tags must be three-letter ISO-639-3 language codes.
 Strings can span multiple lines, but all leading and trailing whitespace will be trimmed. During importing, all tab characters will be removed from strings, allowing them to be used for intentation. Spaces will not be removed.
 
 The characters `&`, `<` and `>` cannot be directly used in xml text definitions, as they are part of xml syntax. Instead, use the respective xml entities: `&amp;`, `&lt;` and `&gt;`.
+
+# Localization
+
+DROD supports a single active language, and will attempt to load strings for that language. When a string cannot be loaded for a non-English language, it will attempt to load the English version as a fallback. The active language can be set using `drod.ini` or `drodrpg.ini`.
+
+There are two methods to provide localization strings:
+
+1. String sources can define a string in multiple languages. When using DRODUtil's `import` function, all strings in all languages will be imported into a master database file (`drod5_0.dat` or `drodrpg2_0.dat`).
+2. Single language localization `.dat` files can be created using DRODUtil. These are placed in the `Data/Languages` directory. When a localization database is in use, DROD will attempt to load a string from it before trying to load from the master database file.
+
+By default, the master database imports strings from the main `Texts` directory for a game, while localization databases are imported from single-language subdirectories. For example, strings for a Latin localization would be imported from `Texts/lat`.
