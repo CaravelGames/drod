@@ -78,3 +78,19 @@ There are two methods to provide localization strings:
 2. Single language localization `.dat` files can be created using DRODUtil. These are placed in the `Data/Languages` directory. When a localization database is in use, DROD will attempt to load a string from it before trying to load from the master database file.
 
 By default, the master database imports strings from the main `Texts` directory for a game, while localization databases are imported from single-language subdirectories. For example, strings for a Latin localization would be imported from `Texts/lat`.
+
+## Creating a localization directory
+
+A single-language localization directory can be created from a directory containing `.uni` and `.xml` string sources files using DRODUtil's `transfer` function. This transfers strings from the source directory to a subdirectory.
+
+```
+DRODUtil.exe transfer [path to Texts directory] [language code]
+```
+
+For each `.uni` and `.xml` file in the target directory, a corresponding file is created in the subdirectory. The transfer is designed to preserve any existing text data in the output directory, allowing for incremental updates. During transfer, text is prioritised the following order:
+
+1. If a string is already defined in the destination file (and has the appropriate language tag), it will be retained.
+2. If the source file has a definition for a string in the target language, that definition will be transferred.
+3. Otherwise, the English definition will be transfered (which can then be translated).
+
+Since this process is done on a file-by-file basis, it is recommended that strings should not be moved between files during translation.
