@@ -91,6 +91,18 @@ For each `.uni` and `.xml` file in the target directory, a corresponding file is
 
 1. If a string is already defined in the destination file (and has the appropriate language tag), it will be retained.
 2. If the source file has a definition for a string in the target language, that definition will be transferred.
-3. Otherwise, the English definition will be transfered (which can then be translated).
+3. Otherwise, the English definition will be transfered (which can then be translated in-place).
 
 Since this process is done on a file-by-file basis, it is recommended that strings should not be moved between files during translation.
+
+## Creating a localization database file
+
+A localization `.dat` file can be created using DRODUtil's `localize` function.
+
+```
+DRODUtil.exe localize [path to Texts directory] [language code] [path to output directory]
+```
+
+Creating the database requires a `MIDs.h` file, so the first argument should be a directory containing one, with a subdirectory for the target language. The database file is generated in the specified output directory. If a file with the expected name is present, it will be regenerated.
+
+As an example, a localization database for Latin will be named `drod5_0-lat.dat` for DROD, and `drodrpg2_0-lat.dat` for DROD RPG.
