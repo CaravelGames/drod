@@ -74,14 +74,14 @@ DROD supports a single active language, and will attempt to load strings for tha
 
 There are two methods to provide localization strings:
 
-1. String sources can define a string in multiple languages. When using DRODUtil's `import` function, all strings in all languages will be imported into a master database file (`drod5_0.dat` or `drodrpg2_0.dat`).
+1. String sources can define a string in multiple languages. When using DRODUtil's `import` command, all strings in all languages will be imported into a master database file (`drod5_0.dat` or `drodrpg2_0.dat`).
 2. Single language localization `.dat` files can be created using DRODUtil. These are placed in the `Data/Languages` directory. When a localization database is in use, DROD will attempt to load a string from it before trying to load from the master database file.
 
 By default, the master database imports strings from the main `Texts` directory for a game, while localization databases are imported from single-language subdirectories. For example, strings for a Latin localization would be imported from `Texts/lat`.
 
 ## Creating a localization directory
 
-A single-language localization directory can be created from a directory containing `.uni` and `.xml` string sources files using DRODUtil's `transfer` function. This transfers strings from the source directory to a subdirectory.
+A single-language localization directory can be created from a directory containing `.uni` and `.xml` string sources files using DRODUtil's `transfer` command. This transfers strings from the source directory to a subdirectory.
 
 ```
 DRODUtil.exe transfer [path to Texts directory] [language code]
@@ -97,7 +97,7 @@ Since this process is done on a file-by-file basis, it is recommended that strin
 
 ## Creating a localization database file
 
-A localization `.dat` file can be created using DRODUtil's `localize` function.
+A localization `.dat` file can be created using DRODUtil's `localize` command.
 
 ```
 DRODUtil.exe localize [path to Texts directory] [language code] [path to output directory]
