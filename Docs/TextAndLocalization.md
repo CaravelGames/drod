@@ -106,3 +106,41 @@ DRODUtil.exe localize [path to Texts directory] [language code] [path to output 
 Creating the database requires a `MIDs.h` file, so the first argument should be a directory containing one, with a subdirectory for the target language. The database file is generated in the specified output directory. If a file with the expected name is present, it will be regenerated.
 
 As an example, a localization database for Latin will be named `drod5_0-lat.dat` for DROD, and `drodrpg2_0-lat.dat` for DROD RPG.
+
+## Localization considerations
+
+There are several points to keep in might when creating a localization. These includes technical requirements and restraints.
+
+### Substitution strings
+
+Some strings in DROD contain substitution strings, sequences of characters that are dynamically replaced while the game is running. These must be maintained in localized strings.
+
+There are two types of substitution strings currently in use. The first type is a percentage sign followed by a single letter, e.g. `%s`. The second kind is a single word, with a percentage sign on either side, e.g. `%file%`.
+
+An example of the first kind is the ability description for fixed-damaged Aumtlich in DROD RPG:
+
+```
+Gaze reduces your health by %s HP
+```
+
+The amount of damage dealt is a configurable value, which replaces the `%s` in the description.
+
+An example of the second kind is the information message that a custom media file cannot be imported due to sharing a name with an existing file in a hold:
+
+```
+You are trying to replace a file named '%fileBase%' with '%fileSelected%'. Unfortunately there is already a file with that name in this hold - it must first be deleted.
+```
+
+This message contains two substitution strings. Both will be replaced with the required information.
+
+### Hotkeys
+
+Dialog buttons and entries on the main menu support hotkeys. These are defined via the string that appears on them. An ampersand (`&`) before a letter indicates that it will be a hotkey. For example, the string `&Okay` will have the o key on a keyboard as its hotkey. Since the hotkey is defined by the string, different localizations can have different hotkeys. The `&` itself will not be drawn, and the hotkey letter will be highlighted using a different text color.
+
+Two UI widgets that appear on the same dialog or in the same menu list should not share a hotkey.
+
+### Font limitations
+
+The default DROD fonts only support a limited number of characters. For localizations that use characters not supported by these fonts, `drod.ini` or `drodrpg.ini` can be used to specify alternative fonts to use. These fonts should be placed in the `Data/Fonts` folder.
+
+Much of the text drawing code in DROD is currently optimised for the default fonts. This may lead to some misalignment of text when using custom fonts.
