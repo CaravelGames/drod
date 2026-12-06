@@ -144,3 +144,17 @@ Two UI widgets that appear on the same dialog or in the same menu list should no
 The default DROD fonts only support a limited number of characters. For localizations that use characters not supported by these fonts, `drod.ini` or `drodrpg.ini` can be used to specify alternative fonts to use. These fonts should be placed in the `Data/Fonts` folder.
 
 Much of the text drawing code in DROD is currently optimised for the default fonts. This may lead to some misalignment of text when using custom fonts.
+
+### Space limits
+
+The layout of DROD's UI is based on the English language strings. Strings that are too long may be cut off or not shown.
+
+### Flawless consistency
+
+Some game elements and concepts may be refered to by multiple strings. Obviously, the localized name of an element should remain consistent between strings.
+
+Additionally, names and terms should be consistent between DROD and DROD RPG.
+
+## Other resources
+
+[Language code reference](http://www.ethnologue.com/codes/LanguageCodes.tab)
