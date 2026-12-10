@@ -157,4 +157,6 @@ Additionally, names and terms should be consistent between DROD and DROD RPG.
 
 ## Other resources
 
+[Text sources reference](./TextsContent.md)
+
 [Language code reference](http://www.ethnologue.com/codes/LanguageCodes.tab)
