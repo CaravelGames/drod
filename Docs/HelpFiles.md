@@ -12,6 +12,10 @@ body, title, a, b, i, u, br, h1, h2, h3, hr, img, p, ul, ol, li, td, tr, table
 
 ## Localization
 
+DROD looks for help files for the active language in two possible subdirectories of the `Data/Help` directory. The first is a directory using the language's internal enumeration value (e.g. `1` for English), and the second is a directory named using the language's three-letter language code (e.g `lat` for Latin). For new languages, the language code directory should be used.
+
+If DROD cannot find help for the active language, it will fallback to using the English help files.
+
 ## Required files
 
 DROD hardcodes specific help files to be loaded when accessing the help from specific locations. The following table is a list of the files the game expects to exists.
