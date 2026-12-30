@@ -6536,6 +6536,11 @@ MESSAGE_ID CCharacter::ImportSpeech(
 	// Set member vars to use in repopulating ExtraVars from scratch below
 	setBaseMembers(this->ExtraVars);
 
+	// Import color settings
+	this->color = this->ExtraVars.GetVar(ColorStr, this->color);
+	this->hue = this->ExtraVars.GetVar(HueStr, this->hue);
+	this->saturation = this->ExtraVars.GetVar(SaturationStr, this->saturation);
+
 	this->dwScriptID = this->ExtraVars.GetVar(scriptIDstr, UINT(0));
 
 	UINT dwSpeechID, dwDataID, eCommand;
@@ -6616,6 +6621,14 @@ MESSAGE_ID CCharacter::ImportSpeech(
 
 	//Reset ExtraVars to repopulate from scratch with re-mapped script commands
 	SetExtraVarsFromMembersWithoutScript(this->ExtraVars);
+
+	//Repopulate color values
+	if (this->color)
+		this->ExtraVars.SetVar(ColorStr, this->color);
+	if (this->hue)
+		this->ExtraVars.SetVar(HueStr, this->hue);
+	if (this->saturation)
+		this->ExtraVars.SetVar(SaturationStr, this->saturation);
 
 	//Save command sequence (script) into packed vars member.
 	SaveCommands(this->ExtraVars, this->commands);
