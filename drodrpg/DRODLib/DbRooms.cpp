@@ -4045,20 +4045,27 @@ void CDbRoom::DoExplode(
 	static const UINT POWDER_KEG_RADIUS = 1;
 
 	CCoordSet explosion; //what tiles are affected following explosion
-	CBaseGameLogger* logger = GetLogger();
+	CBaseGameLogger* logger = NULL;
+	if (this->pCurrentGame) {
+		logger = GetLogger();
+	}
 
 	//Each iteration explodes one bomb.
 	for (;;) {
 		UINT wCol, wRow;
 		if (bombs.PopBottom(wCol, wRow)) { //process as queue
 			DoExplodeTile(CueEvents, bombs, powder_kegs, explosion, wCol, wRow, BOMB_RADIUS);
-			logger->bombExploded(wCol, wRow);
+			if (logger) {
+				logger->bombExploded(wCol, wRow);
+			}
 			continue;
 		}
 
 		if (powder_kegs.PopBottom(wCol, wRow)) {
 			DoExplodeTile(CueEvents, bombs, powder_kegs, explosion, wCol, wRow, POWDER_KEG_RADIUS);
-			logger->kegExploded(wCol, wRow);
+			if (logger) {
+				logger->kegExploded(wCol, wRow);
+			}
 			continue;
 		}
 
