@@ -2885,6 +2885,10 @@ bool CCurrentGame::PlayCommands(
 	//will modify the command list.
 	FreezeCommands();
 
+	//Disable skeleton key guard while replaying
+	bool skeletonGuardState = this->bSkeletonKeyGuard;
+	this->bSkeletonKeyGuard = false;
+
 	//Replay turns starting from the turn # of the current game state.
 
 	CDbCommands::const_iterator comIter = this->Commands.Get(this->wTurnNo);
@@ -2917,6 +2921,8 @@ bool CCurrentGame::PlayCommands(
 	this->pPlayer->wPrevX = this->pPlayer->wX;
 	this->pPlayer->wPrevY = this->pPlayer->wY;
 	this->pPlayer->wPrevO = this->pPlayer->wO;
+
+	this->bSkeletonKeyGuard = skeletonGuardState;
 
 	//Allow modification of command list again.
 	UnfreezeCommands();
