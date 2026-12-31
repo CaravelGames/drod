@@ -57,6 +57,7 @@
 #include <BackEndLib/CoordStack.h>
 
 #include <list>
+#include <memory>
 
 //******************************************************************************************
 class CBaseGameLogger;
@@ -511,6 +512,8 @@ private:
 //	bool           bCheckForHoldMastery;
 	CCoordSet   stationary_powder_kegs;
 	CCoordStack stabbed_powder_kegs;
+
+	std::unique_ptr<CBaseGameLogger> fakeLogger; //created when CCurrentGame isn't available
 };
 
 //******************************************************************************************

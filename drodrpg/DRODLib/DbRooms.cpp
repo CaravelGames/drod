@@ -4045,27 +4045,20 @@ void CDbRoom::DoExplode(
 	static const UINT POWDER_KEG_RADIUS = 1;
 
 	CCoordSet explosion; //what tiles are affected following explosion
-	CBaseGameLogger* logger = NULL;
-	if (this->pCurrentGame) {
-		logger = GetLogger();
-	}
+	CBaseGameLogger* logger = GetLogger();
 
 	//Each iteration explodes one bomb.
 	for (;;) {
 		UINT wCol, wRow;
 		if (bombs.PopBottom(wCol, wRow)) { //process as queue
 			DoExplodeTile(CueEvents, bombs, powder_kegs, explosion, wCol, wRow, BOMB_RADIUS);
-			if (logger) {
-				logger->bombExploded(wCol, wRow);
-			}
+			logger->bombExploded(wCol, wRow);
 			continue;
 		}
 
 		if (powder_kegs.PopBottom(wCol, wRow)) {
 			DoExplodeTile(CueEvents, bombs, powder_kegs, explosion, wCol, wRow, POWDER_KEG_RADIUS);
-			if (logger) {
-				logger->kegExploded(wCol, wRow);
-			}
+			logger->kegExploded(wCol, wRow);
 			continue;
 		}
 
@@ -5719,8 +5712,17 @@ void CDbRoom::GetPositionInLevel(int& dx, int& dy) const
 CBaseGameLogger* CDbRoom::GetLogger()
 //Returns: A pointer to the active game's game logger.
 {
-	ASSERT(this->pCurrentGame);
-	return this->pCurrentGame->GetLogger();
+	if (this->pCurrentGame) {
+		CBaseGameLogger* logger = this->pCurrentGame->GetLogger();
+		ASSERT(logger);
+		return logger;
+	}
+
+	if (!this->fakeLogger) {
+		this->fakeLogger = std::make_unique<CBaseGameLogger>();
+	}
+
+	return this->fakeLogger.get();
 }
 
 //*****************************************************************************
