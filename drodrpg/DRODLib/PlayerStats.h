@@ -195,6 +195,7 @@ namespace ScriptVars
 		P_Abs,       //x --> abs(x)
 		P_Min,       //(x,y) --> min(x,y)
 		P_Max,       //(x,y) --> max(x,y)
+		P_PercentMult,//(x, p) -> x * (p / 100)
 		P_Orient,    //(dx,dy) --> o
 		P_Facing,    //(dx,dy) --> o
 		P_OrientX,   //o --> dx

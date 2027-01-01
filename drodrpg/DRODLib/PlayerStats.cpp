@@ -299,6 +299,7 @@ const char ScriptVars::primitiveNames[PrimitiveCount][15] =
 	"_abs",
 	"_min",
 	"_max",
+	"_percentMult",
 	"_orient",
 	"_facing",
 	"_ox",
@@ -544,6 +545,7 @@ UINT ScriptVars::getPrimitiveRequiredParameters(PrimitiveType eType)
 			return 1;
 		case P_Min:
 		case P_Max:
+		case P_PercentMult:
 		case P_Orient:
 		case P_Facing:
 		case P_RotateDist:
