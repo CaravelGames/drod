@@ -1013,6 +1013,19 @@ int CCurrentGame::EvalPrimitive(ScriptVars::PrimitiveType ePrimitive, const vect
 			return min(params[0], params[1]);
 		case ScriptVars::P_Max:
 			return max(params[0], params[1]);
+		case ScriptVars::P_PercentMult:
+		{
+			const double percent = params[1] / 100.0f;
+			const double value = params[0] * percent;
+			//stay in bounds
+			if (value > INT_MAX) {
+				return INT_MAX;
+			} else if (value < INT_MIN) {
+				return INT_MIN;
+			}
+
+			return int(floor(value));
+		}
 		case ScriptVars::P_Dist0: //L-infinity norm
 		{
 			const int deltaX = abs(params[2] - params[0]);
